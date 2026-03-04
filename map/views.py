@@ -9,7 +9,6 @@ class Home(TemplateView):
     template_name = "map/home_page.html"
 
 
-
 def robots_txt(request):
     return render(
         request,

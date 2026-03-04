@@ -5,9 +5,9 @@ from django.urls import path
 from map import views
 
 urlpatterns = [
-    path('', views.Home.as_view(), name='home'),
-    path('admin/', admin.site.urls),
-    path('robots.txt/', views.robots_txt),
+    path("", views.Home.as_view(), name="home"),
+    path("admin/", admin.site.urls),
+    path("robots.txt/", views.robots_txt),
 ]
 
 handler404 = "map.views.page_not_found"

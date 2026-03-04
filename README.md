@@ -56,5 +56,3 @@ to this file will automatically be applied during local development.
 
 To add styles unrelated to Bootstrap, e.g., customizing a map or some other novel element,
 update the included CSS file at `map/static/css/map.css`.
-
-

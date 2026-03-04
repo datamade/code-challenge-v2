@@ -49,7 +49,6 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.postgres",
-    
     "webpack_loader",
     "map",
     "storages",
@@ -67,7 +66,6 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    
 ]
 
 SERIALIZATION_MODULES = {
@@ -101,9 +99,7 @@ DATABASES = {}
 
 
 DATABASES["default"] = dj_database_url.parse(
-    os.getenv(
-        "DATABASE_URL", "postgres://postgres:postgres@postgres:5432/map"
-    ),
+    os.getenv("DATABASE_URL", "postgres://postgres:postgres@postgres:5432/map"),
     conn_max_age=600,
     ssl_require=True if os.getenv("POSTGRES_REQUIRE_SSL") else False,
     engine="django.db.backends.postgresql",
@@ -198,7 +194,6 @@ STORAGES = {
         "BACKEND": STATICFILES_STORAGE,
     },
 }
-
 
 
 # Enforce SSL in production

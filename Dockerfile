@@ -1,5 +1,9 @@
 FROM node:25-slim AS node
 
+# Inside the container, create an app directory and switch into it
+RUN mkdir /app
+WORKDIR /app
+
 COPY ./package.json package.json
 RUN npm install
 
@@ -24,6 +28,6 @@ COPY --from=node /usr/local/bin /usr/local/bin
 COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
 
 # Get app dependencies
-COPY --from=node node_modules /app/node_modules
+COPY --from=node /app/node_modules /app/node_modules
 
 COPY . /app

@@ -6,6 +6,7 @@ const config = {
   context: __dirname,
   entry: {
     bootstrap: "./map/static/js/bootstrap.js",
+    app: "./map/static/js/App.js",
   },
   output: {
     path: path.resolve(__dirname, "assets/bundles/"),
@@ -53,6 +54,15 @@ const config = {
         type: "json",
       },
       {
+        test: /\.csv$/,
+        loader: "csv-loader",
+        options: {
+          dynamicTyping: true,
+          header: true,
+          skipEmptyLines: true,
+        },
+      },
+      {
         test: /\.css$/i,
         use: [
           // Creates `style` nodes from JS strings
@@ -82,12 +92,6 @@ const config = {
             loader: "sass-loader",
           },
         ],
-      },
-      {
-        test: /\.(jpg|png|mp4)$/,
-        use: {
-          loader: "url-loader",
-        },
       },
     ],
   },

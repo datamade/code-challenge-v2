@@ -3,16 +3,21 @@
 {% block title %}Home{% endblock %}
 
 {% block body %}
-<div class="container-fluid">
-  <div class="row">
-    <div class="col-sm-10 offset-sm-1">
-      <h1>Welcome to the website!</h1>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-sm-10 offset-sm-1">
+        <h1>Welcome to the website!</h1>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-10 offset-sm-1">
+        <div id="map"></div>
+      </div>
     </div>
   </div>
-  <div class="row">
-    <div class="col-sm-10 offset-sm-1">
-      One day, it will contain really cool content. :-)
-    </div>
-  </div>
-</div>
+{% endblock %}
+
+{% block extra_js %}
+  {% load render_bundle from webpack_loader %}
+  {% render_bundle 'app' js %}
 {% endblock %}

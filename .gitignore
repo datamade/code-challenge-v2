@@ -1,9 +1,13 @@
 .DS_Store
 
+webpack-stats.json
+
 out.txt
 /data/final/*.csv
 /data/shapefiles/*
 /data/intermediate/*.sql
+/data/raw/*.geojson
+/data/raw/*.csv
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

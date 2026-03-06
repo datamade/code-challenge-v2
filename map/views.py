@@ -16,7 +16,7 @@ class Home(TemplateView):
 
 class MapDataView(APIView):
     def get(self, request):
-        DATA_DIR = os.path.join(os.getcwd(), 'data/raw')
+        DATA_DIR = os.path.join(os.getcwd(), "data/raw")
         response = {"restaurants": [], "community_areas": {}}
 
         # Load in the csv of restaurants

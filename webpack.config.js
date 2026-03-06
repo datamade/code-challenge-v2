@@ -93,6 +93,10 @@ const config = {
           },
         ],
       },
+      {
+        test: /\.(png)$/,
+        type: 'asset/resource',
+      },
     ],
   },
 }

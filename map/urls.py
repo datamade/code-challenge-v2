@@ -6,6 +6,7 @@ from map import views
 
 urlpatterns = [
     path("", views.Home.as_view(), name="home"),
+    path("map-data/", views.MapDataView.as_view(), name="map_data"),
     path("admin/", admin.site.urls),
     path("robots.txt/", views.robots_txt),
 ]

@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.postgres",
+    "rest_framework",
     "webpack_loader",
     "map",
     "storages",
@@ -104,6 +105,8 @@ DATABASES["default"] = dj_database_url.parse(
     ssl_require=True if os.getenv("POSTGRES_REQUIRE_SSL") else False,
     engine="django.db.backends.postgresql",
 )
+
+DATABASES["default"]["ENGINE"] = "django.contrib.gis.db.backends.postgis"
 
 
 # Caching

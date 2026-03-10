@@ -17,9 +17,7 @@ class Home(TemplateView):
 class MapDataView(APIView):
     def get(self, request):
         year = request.query_params.get("year", 2026)
-        permits = RestaurantPermit.objects.filter(
-            application_start_date__year__gte=year
-        )
+        permits = RestaurantPermit.objects.filter(issue_date__year=year)
         serializer = RestaurantPermitSerializer(permits, many=True)
         return Response(serializer.data)
 

@@ -41,6 +41,7 @@ class Command(BaseCommand):
                         street_direction=row["street_direction"],
                         street_name=row["street_name"],
                         location=row["location"],
+                        community_area_id=row["community_area"],
                     )
                     restaurant.save()
 

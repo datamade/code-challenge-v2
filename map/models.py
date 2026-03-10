@@ -12,3 +12,4 @@ class RestaurantPermit(models.Model):
     street_direction = models.CharField(max_length=8, null=False, blank=False)
     street_name = models.CharField(max_length=32, null=False, blank=False)
     location = gis_models.PointField(null=False, blank=False)
+    community_area_id = models.CharField(max_length=2, null=False, blank=False)

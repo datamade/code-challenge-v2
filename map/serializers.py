@@ -11,8 +11,24 @@ class CommunityAreaSerializer(serializers.ModelSerializer):
     num_permits = serializers.SerializerMethodField()
 
     def get_num_permits(self, obj):
-        year = self.context.get("year", 2026)
+        """
+        TODO: supplement each community area object with the number
+        of permits issued in the given year.
 
-        return RestaurantPermit.objects.filter(
-            community_area_id=str(obj.area_id), issue_date__year=year
-        ).count()
+        e.g. The endpoint /map-data/?year=2017 should return something like:
+        [
+            {
+                "ROGERS PARK": {
+                    area_id: 17,
+                    num_permits: 2
+                },
+                "BEVERLY": {
+                    area_id: 72,
+                    num_permits: 2
+                },
+                ...
+            }
+        ]
+        """
+
+        pass

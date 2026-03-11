@@ -6,8 +6,8 @@ from django.views.generic import TemplateView
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
-from map.models import RestaurantPermit
-from map.serializers import RestaurantPermitSerializer
+from map.models import CommunityArea
+from map.serializers import CommunityAreaSerializer
 
 
 class Home(TemplateView):
@@ -16,9 +16,12 @@ class Home(TemplateView):
 
 class MapDataView(APIView):
     def get(self, request):
-        year = request.query_params.get("year", 2026)
-        permits = RestaurantPermit.objects.filter(issue_date__year=year)
-        serializer = RestaurantPermitSerializer(permits, many=True)
+        community_areas = CommunityArea.objects.all()
+        serializer = CommunityAreaSerializer(
+            community_areas,
+            many=True,
+            context={"year": request.query_params.get("year")},
+        )
         return Response(serializer.data)
 
 

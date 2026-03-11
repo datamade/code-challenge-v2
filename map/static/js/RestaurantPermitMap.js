@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react"
+import React, { useEffect, useState } from "react"
 
 import { MapContainer, TileLayer, GeoJSON } from "react-leaflet"
 
@@ -37,63 +37,39 @@ function YearSelect({ setFilterVal }) {
 }
 
 export default function RestaurantPermitMap() {
-  const [communityAreas, setCommunityAreas] = useState(null)
-  const [filterVal, setFilterVal] = useState(2026)
-  const baseUrl = useRef(window.location.origin + "/map-data/?year=")
-  const [currentUrl, setCurrentUrl] = useState(baseUrl.current + filterVal)
-  const [maxNumPermits, setMaxNumPermits] = useState(null)
-  const [totalNumPermits, setTotalNumPermits] = useState(null)
+  const [currentYearData, setCurrentYearData] = useState([])
+  const [year, setYear] = useState(2026)
+
+  const currentUrl = `/map-data/?year=${year}`
+
+  const totalPermits = currentYearData.reduce(
+    (acc, curr) => acc + curr.num_permits,
+    0
+  )
+  const maxNumPermits = Math.max(...currentYearData.map((c) => c.num_permits))
+
+  const communityAreaDict = Object.fromEntries(
+    currentYearData.map((d) => [d.name, d])
+  )
 
   // Get values for community areas
   useEffect(() => {
     fetch(currentUrl)
       .then((res) => res.json())
-      .then((data) => {
-        let tempMaxPermits = 0
-
-        // Give each area data on how many restaurant permits were issued within
-        const areasWithData = RAW_COMMUNITY_AREAS.features.map((area) => {
-          let numAreaPermits = 0
-          let result = area
-
-          // Loop through permits to assign current area values
-          for (const permit of data) {
-            if (permit.community_area_id == area.properties.area_numbe) {
-              numAreaPermits++
-            }
-          }
-          // Track max number of permits
-          if (tempMaxPermits < numAreaPermits) {
-            tempMaxPermits = numAreaPermits
-          }
-
-          result.properties.permits = numAreaPermits
-          return result
-        })
-
-        // Set state
-        let temp_comm_areas = Object.assign({}, RAW_COMMUNITY_AREAS)
-        temp_comm_areas.features = areasWithData
-        setCommunityAreas(temp_comm_areas)
-        setMaxNumPermits(tempMaxPermits)
-        setTotalNumPermits(data.length)
-      })
-  }, [setCommunityAreas, currentUrl])
-
-  // Set url to be used for filtering
-  useEffect(() => {
-    setCurrentUrl(baseUrl.current + `${filterVal}`)
-  }, [setCurrentUrl, filterVal])
+      .then((data) => setCurrentYearData(data))
+  }, [currentUrl])
 
   function setAreaInteraction(feature, layer) {
-    const pcntPermits = feature.properties.permits / maxNumPermits
+    const thisAreaData = communityAreaDict[feature.properties.community],
+      numPermits = thisAreaData.num_permits,
+      pcntPermits = numPermits / maxNumPermits
     layer.setStyle({
       fillOpacity: pcntPermits,
     })
     layer.on("mouseover", () => {
       layer.bindPopup(`
         <h3>${feature.properties.community}</h3>
-        <p>Restaurant permits issued during ${filterVal}: ${feature.properties.permits}</p>
+        <p>Restaurant permits issued during ${year}: ${thisAreaData.num_permits}</p>
       `)
       layer.openPopup()
     })
@@ -101,9 +77,9 @@ export default function RestaurantPermitMap() {
 
   return (
     <>
-      <YearSelect filterVal={filterVal} setFilterVal={setFilterVal} />
+      <YearSelect filterVal={year} setFilterVal={setYear} />
       <p className="fs-4">
-        Restaurant permits issued this year: {totalNumPermits || "0"}
+        Restaurant permits issued this year: {totalPermits || "0"}
       </p>
       <p className="fs-4">
         Maximum number of restaurant permits in a single area:
@@ -119,9 +95,9 @@ export default function RestaurantPermitMap() {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        {communityAreas ? (
+        {currentYearData.length > 0 ? (
           <GeoJSON
-            data={communityAreas}
+            data={RAW_COMMUNITY_AREAS}
             onEachFeature={setAreaInteraction}
             key={maxNumPermits}
           />

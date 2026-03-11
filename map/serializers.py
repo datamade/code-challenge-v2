@@ -1,9 +1,18 @@
 from rest_framework import serializers
 
-from map.models import RestaurantPermit
+from map.models import CommunityArea, RestaurantPermit
 
 
-class RestaurantPermitSerializer(serializers.ModelSerializer):
+class CommunityAreaSerializer(serializers.ModelSerializer):
     class Meta:
-        model = RestaurantPermit
-        fields = "__all__"
+        model = CommunityArea
+        fields = ["name", "area_id", "num_permits"]
+
+    num_permits = serializers.SerializerMethodField()
+
+    def get_num_permits(self, obj):
+        year = self.context.get("year", 2026)
+
+        return RestaurantPermit.objects.filter(
+            community_area_id=str(obj.area_id), issue_date__year=year
+        ).count()

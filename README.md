@@ -4,6 +4,10 @@
 
 Welcome to the DataMade code challenge! 👋
 
+
+https://github.com/user-attachments/assets/39702bb2-0a72-45a0-91bf-2d48d990fbce
+
+
 ## Overview
 
 Your task is to complete the following programming exercise to show us some of your code! This exercise is based on work that DataMade does every day: pulling data from the web, debugging tricky code, and presenting information to the world.

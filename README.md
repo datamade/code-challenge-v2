@@ -1,10 +1,8 @@
 # DataMade Code Challenge: React Map
 
----
+![2026 DataMade Code Challenge](https://github.com/datamade/code-challenge-v2/blob/main/map/static/images/2026-datamade-code-challenge.jpg)
 
-Welcome to the DataMade code challenge! 👋
-
-https://github.com/user-attachments/assets/39702bb2-0a72-45a0-91bf-2d48d990fbce
+Welcome to the 2026 DataMade code challenge! 👋
 
 ## Overview
 
@@ -15,18 +13,6 @@ Submissions should be submitted as a pull request against your fork of this orig
 There’s no time limit, but don’t feel the need to go over the top with your submission. We expect this task to take about two hours to complete, but it could take more or less time depending on your familiarity with Django and React. When you’re all set, share your code with us as a repository on GitHub.
 
 We’ll be evaluating whether the code works, as well as its quality. Before submitting, make sure that your code does what you expect it to do, that it’s clean and neat enough to meet your standards, and that you’ve provided us some instructions on how to run it.
-
-_Note: If you would prefer to keep your code challenge private, please share access with the following members of DataMade on GitHub:_
-
-| Member    | GitHub Account                   |
-| --------- | -------------------------------- |
-| Hannah    | https://github.com/hancush       |
-| Derek     | https://github.com/derekeder     |
-| Monkruman | https://github.com/antidipyramid |
-| Xavier    | https://github.com/xmedr         |
-| Hayley    | https://github.com/haowens       |
-
-Keep in mind that you cannot create a private fork of a public repository on GitHub, so you’ll need to [follow these instructions](https://gist.github.com/0xjac/85097472043b697ab57ba1b1c7530274) to create a private copy of the repo.
 
 ## Installation
 
@@ -82,3 +68,15 @@ Start displaying some data! Use the `setAreaInteraction()` method to shade the m
 ### Step 5: Submit your work
 
 To submit your work, create a feature branch for your code, commit your changes, push your commits up to your fork, and open up a pull request against main. Finally, drop a link to your pull request in your application.
+
+_Note: If you would prefer to keep your code challenge private, please share access with the following members of DataMade on GitHub:_
+
+| Member    | GitHub Account                   |
+| --------- | -------------------------------- |
+| Hannah    | https://github.com/hancush       |
+| Derek     | https://github.com/derekeder     |
+| Monkruman | https://github.com/antidipyramid |
+| Xavier    | https://github.com/xmedr         |
+| Hayley    | https://github.com/haowens       |
+
+Keep in mind that you cannot create a private fork of a public repository on GitHub, so you’ll need to [follow these instructions](https://gist.github.com/0xjac/85097472043b697ab57ba1b1c7530274) to create a private copy of the repo.

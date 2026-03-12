@@ -35,8 +35,6 @@ services:
       DJANGO_MANAGEPY_MIGRATE: "on"
       DJANGO_DEBUG: "True"
       PGPASSWORD: postgres
-    env_file:
-      - .env
     entrypoint: /app/docker-entrypoint.sh
     command: python manage.py runserver 0.0.0.0:8000
 
@@ -55,7 +53,7 @@ services:
     volumes:
       - map-db-data:/var/lib/postgresql
     ports:
-      - 32001:5432
+      - 5432:5432
 
 volumes:
   map-db-data:

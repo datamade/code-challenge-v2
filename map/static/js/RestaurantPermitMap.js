@@ -37,6 +37,8 @@ function YearSelect({ setFilterVal }) {
 }
 
 export default function RestaurantPermitMap() {
+  const colors = ["#eff3ff", "#bdd7e7", "#6baed6", "#2171b5"]
+  
   const [currentYearData, setCurrentYearData] = useState([])
   const [year, setYear] = useState(2026)
 
@@ -59,17 +61,32 @@ export default function RestaurantPermitMap() {
       .then((data) => setCurrentYearData(data))
   }, [currentUrl])
 
+  function getColor(pcntPermits) {
+    if (pcntPermits > .5)
+      return colors[3]
+    else if (pcntPermits > .2)
+      return colors [2]
+    else if (pcntPermits >= .01)
+      return colors [1]
+    else
+      return colors[0]
+  }
+  
   function setAreaInteraction(feature, layer) {
     const thisAreaData = communityAreaDict[feature.properties.community],
       numPermits = thisAreaData.num_permits,
       pcntPermits = numPermits / maxNumPermits
     layer.setStyle({
-      fillOpacity: pcntPermits,
+      color: "#000000",
+      weight: 1,
+      fillOpacity: 0.7,
+      fillColor: getColor(pcntPermits)
     })
     layer.on("mouseover", () => {
       layer.bindPopup(`
-        <h3>${feature.properties.community}</h3>
-        <p>Restaurant permits issued during ${year}: ${thisAreaData.num_permits}</p>
+        <strong>${feature.properties.community}</strong><br />
+        Year: ${year}<br />
+        Restaurant permits: ${thisAreaData.num_permits}
       `)
       layer.openPopup()
     })
@@ -89,11 +106,10 @@ export default function RestaurantPermitMap() {
         id="restaurant-map"
         center={[41.88, -87.62]}
         zoom={10}
-        scrollWheelZoom={false}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png"
         />
         {currentYearData.length > 0 ? (
           <GeoJSON

@@ -20,6 +20,5 @@ jobs:
       - name: Run tests
         run: |
           docker compose -f docker-compose.yml \
-            -f .github/docker-compose.yml \
             -f tests/docker-compose.yml \
             run --rm app

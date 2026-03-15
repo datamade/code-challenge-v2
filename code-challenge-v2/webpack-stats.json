@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "assets": {
+    "2b3e1faf89f94a483539.png": {
+      "name": "2b3e1faf89f94a483539.png",
+      "path": "/app/assets/bundles/2b3e1faf89f94a483539.png",
+      "publicPath": "http://localhost:3000/static/bundles/2b3e1faf89f94a483539.png",
+      "sourceFilename": "node_modules/leaflet/dist/images/marker-icon.png"
+    },
+    "416d91365b44e4b4f477.png": {
+      "name": "416d91365b44e4b4f477.png",
+      "path": "/app/assets/bundles/416d91365b44e4b4f477.png",
+      "publicPath": "http://localhost:3000/static/bundles/416d91365b44e4b4f477.png",
+      "sourceFilename": "node_modules/leaflet/dist/images/layers.png"
+    },
+    "8f2c4d11474275fbc161.png": {
+      "name": "8f2c4d11474275fbc161.png",
+      "path": "/app/assets/bundles/8f2c4d11474275fbc161.png",
+      "publicPath": "http://localhost:3000/static/bundles/8f2c4d11474275fbc161.png",
+      "sourceFilename": "node_modules/leaflet/dist/images/layers-2x.png"
+    },
+    "app-ae3e313cf8ad336d63fe.js": {
+      "name": "app-ae3e313cf8ad336d63fe.js",
+      "path": "/app/assets/bundles/app-ae3e313cf8ad336d63fe.js",
+      "publicPath": "http://localhost:3000/static/bundles/app-ae3e313cf8ad336d63fe.js"
+    },
+    "bootstrap-ae3e313cf8ad336d63fe.js": {
+      "name": "bootstrap-ae3e313cf8ad336d63fe.js",
+      "path": "/app/assets/bundles/bootstrap-ae3e313cf8ad336d63fe.js",
+      "publicPath": "http://localhost:3000/static/bundles/bootstrap-ae3e313cf8ad336d63fe.js"
+    }
+  },
+  "chunks": {
+    "app": [
+      "app-ae3e313cf8ad336d63fe.js"
+    ],
+    "bootstrap": [
+      "bootstrap-ae3e313cf8ad336d63fe.js"
+    ]
+  },
+  "publicPath": "http://localhost:3000/static/bundles/"
+}

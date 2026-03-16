@@ -40,39 +40,46 @@ export default function RestaurantPermitMap() {
   const communityAreaColors = ["#eff3ff", "#bdd7e7", "#6baed6", "#2171b5"]
 
   const [currentYearData, setCurrentYearData] = useState([])
+  const [areaDataMap, setAreaDataMap] = useState({})
   const [year, setYear] = useState(2026)
 
   const yearlyDataEndpoint = `/map-data/?year=${year}`
+  const totalNumPermits = currentYearData.reduce((sum, { num_permits}) => sum + num_permits, 0)
+  const maxNumPermits = currentYearData.reduce((max, { num_permits }) => Math.max(max, num_permits), 0)
 
   useEffect(() => {
-    fetch()
+    fetch(yearlyDataEndpoint)
       .then((res) => res.json())
       .then((data) => {
-        /**
-         * TODO: Fetch the data needed to supply to map with data
-         */
+        setCurrentYearData(data)
+        const map = data.reduce((acc, area) => {
+          acc[area.area_id] = area
+          return acc
+        }, {})
+        setAreaDataMap(map)
       })
   }, [yearlyDataEndpoint])
 
 
   function getColor(percentageOfPermits) {
-    /**
-     * TODO: Use this function in setAreaInteraction to set a community 
-     * area's color using the communityAreaColors constant above
-     */
+    if (percentageOfPermits > 0.75) return communityAreaColors[3]
+    if (percentageOfPermits > 0.5) return communityAreaColors[2]
+    if (percentageOfPermits > 0.25) return communityAreaColors[1]
+    return communityAreaColors[0]
   }
 
   function setAreaInteraction(feature, layer) {
-    /**
-     * TODO: Use the methods below to:
-     * 1) Shade each community area according to what percentage of 
-     * permits were issued there in the selected year
-     * 2) On hover, display a popup with the community area's raw 
-     * permit count for the year
-     */
-    layer.setStyle()
-    layer.on("", () => {
-      layer.bindPopup("")
+    const areaId = feature.properties.area_num_1
+    const areaData = areaDataMap[areaId]
+    const percentage = maxNumPermits > 0 ? areaData.num_permits / maxNumPermits : 0
+    layer.setStyle({
+      fillColor: getColor(percentage),
+      fillOpacity: 0.7,
+      color: "#808080",
+      weight: 1,
+    })
+    layer.on("mouseover", () => {
+      layer.bindPopup(`<b>${areaData.name}</b><br/>Permits: ${areaData.num_permits}`)
       layer.openPopup()
     })
   }
@@ -81,11 +88,11 @@ export default function RestaurantPermitMap() {
     <>
       <YearSelect filterVal={year} setFilterVal={setYear} />
       <p className="fs-4">
-        Restaurant permits issued this year: {/* TODO: display this value */}
+        Restaurant permits issued this year: {totalNumPermits}
       </p>
       <p className="fs-4">
         Maximum number of restaurant permits in a single area:
-        {/* TODO: display this value */}
+        {maxNumPermits}
       </p>
       <MapContainer
         id="restaurant-map"

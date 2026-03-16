@@ -36,6 +36,13 @@ def test_map_data_view():
     client = APIClient()
     response = client.get(reverse("map_data", query={"year": 2021}))
 
-    # TODO: Complete the test by asserting that the /map-data/ endpoint
-    # returns the correct number of permits for Beverly and Lincoln 
-    # Park in 2021
+    assert response.status_code == 200
+
+    expected_response = [
+        {"name": "Beverly", "area_id": 1, "num_permits": 2},
+        {"name": "Lincoln Park", "area_id": 2, "num_permits": 3},
+    ]
+
+    assert (
+        response.json() == expected_response
+    ), "Should return the correct number of permits for each community area"

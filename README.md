@@ -38,6 +38,10 @@ docker compose up
 
 The app will log to the console, and you should be able to visit it at http://localhost:8000
 
+**William's notes on docker installation**
+- From the Docker Desktop GUI, I turned on "Use containerd for pulling and storing images" in settings
+- in "docker-compose.yml", I also added "platform: linux/amd64" to the "app" and "postgres" services, because I kept receiving the following error: "Error response from daemon: no matching manifest for linux/arm64/v8 in the manifest list entries: no match for platform in manifest: not found"
+
 ## Completing the Challenge
 
 Once you have the app up and running on your computer, you'll need to flesh out certain code blocks to make the map functional. You'll be using [Django](https://docs.djangoproject.com/en/6.0/) and [React-Leaflet](https://react-leaflet.js.org/docs/api-components/) to complete this task. By the end of this challenge, you should have:
@@ -66,6 +70,8 @@ Use this command to run tests:
 ### Step 3: Filter results by a specific year
 
 In `map/static/js/RestaurantPermitMap.js`, create a filter that allows users to send a request for a specific year to the backend. The options shoulds be any year between 2016 and 2026, inclusive. Then, use the fetch api in the map component to make a request and receive that data.
+
+**William note: The filter itself seems to already have been implemented when I forked the repo. **
 
 ### Step 4: Display results on the page
 

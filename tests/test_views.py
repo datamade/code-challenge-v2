@@ -3,6 +3,7 @@ from datetime import date
 
 from django.shortcuts import reverse
 from rest_framework.test import APIClient
+from rest_framework import status
 
 from map.models import CommunityArea, RestaurantPermit
 
@@ -39,3 +40,11 @@ def test_map_data_view():
     # TODO: Complete the test by asserting that the /map-data/ endpoint
     # returns the correct number of permits for Beverly and Lincoln 
     # Park in 2021
+
+    assert(response.status_code == status.HTTP_200_OK)
+
+    for area in response.data:
+        if area["name"] == "Beverly":
+            assert(area["num_permits"] == 2)
+        if area["name"] == "Lincoln Park":
+            assert(area["num_permits"] == 3)

@@ -43,14 +43,17 @@ export default function RestaurantPermitMap() {
   const [year, setYear] = useState(2026)
 
   const yearlyDataEndpoint = `/map-data/?year=${year}`
+  const maxNumPermits = Math.max(...currentYearData.map((area) => area.num_permits));
+  const totalNumPermits = currentYearData.reduce((total, area) => total + area.num_permits, 0);
 
   useEffect(() => {
-    fetch()
+    fetch(yearlyDataEndpoint)
       .then((res) => res.json())
       .then((data) => {
         /**
          * TODO: Fetch the data needed to supply to map with data
          */
+        setCurrentYearData(data);
       })
   }, [yearlyDataEndpoint])
 
@@ -81,11 +84,10 @@ export default function RestaurantPermitMap() {
     <>
       <YearSelect filterVal={year} setFilterVal={setYear} />
       <p className="fs-4">
-        Restaurant permits issued this year: {/* TODO: display this value */}
+        Restaurant permits issued this year: {currentYearData.length > 0 && totalNumPermits}
       </p>
       <p className="fs-4">
-        Maximum number of restaurant permits in a single area:
-        {/* TODO: display this value */}
+        Maximum number of restaurant permits in a single area: {currentYearData.length > 0 && maxNumPermits}
       </p>
       <MapContainer
         id="restaurant-map"

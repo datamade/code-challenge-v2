@@ -43,39 +43,31 @@ export default function RestaurantPermitMap() {
   const [year, setYear] = useState(2026)
 
   const yearlyDataEndpoint = `/map-data/?year=${year}`
-  const maxNumPermits = Math.max(...currentYearData.map((area) => area.num_permits));
+  const maxNumPermits = currentYearData.reduce((max, area) => (area.num_permits > max ? area.num_permits : max), 0);
   const totalNumPermits = currentYearData.reduce((total, area) => total + area.num_permits, 0);
 
   useEffect(() => {
     fetch(yearlyDataEndpoint)
       .then((res) => res.json())
       .then((data) => {
-        /**
-         * TODO: Fetch the data needed to supply to map with data
-         */
         setCurrentYearData(data);
       })
   }, [yearlyDataEndpoint])
 
 
   function getColor(percentageOfPermits) {
-    /**
-     * TODO: Use this function in setAreaInteraction to set a community 
-     * area's color using the communityAreaColors constant above
-     */
+    // dynamically convert percentage to indices from 0 through communityAreaColors.length-1
+    // enforce max index of communityAreaColors.length-1 with Math.min()
+
+    return communityAreaColors[Math.floor(Math.min(percentageOfPermits * communityAreaColors.length, communityAreaColors.length-1))];
   }
 
   function setAreaInteraction(feature, layer) {
-    /**
-     * TODO: Use the methods below to:
-     * 1) Shade each community area according to what percentage of 
-     * permits were issued there in the selected year
-     * 2) On hover, display a popup with the community area's raw 
-     * permit count for the year
-     */
-    layer.setStyle()
-    layer.on("", () => {
-      layer.bindPopup("")
+    const communityNumPermits = currentYearData.find(area => area.name === feature.properties.community)?.num_permits || 0;
+
+    layer.setStyle({color: "black", weight:1, fillColor: getColor(communityNumPermits / maxNumPermits), fillOpacity: 0.7});
+    layer.on("mouseover", () => {
+      layer.bindPopup(`<strong>${feature.properties.community}</strong> <br/> Permits: ${communityNumPermits}`);
       layer.openPopup()
     })
   }

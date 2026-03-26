@@ -40,7 +40,7 @@ services:
 
   postgres:
     container_name: map-postgres
-    image: postgis/postgis
+    image: imresamu/postgis
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 10s
@@ -53,7 +53,7 @@ services:
     volumes:
       - map-db-data:/var/lib/postgresql
     ports:
-      - 5432:5432
+      - 5433:5433
 
 volumes:
   map-db-data:

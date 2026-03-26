@@ -39,3 +39,5 @@ def test_map_data_view():
     # TODO: Complete the test by asserting that the /map-data/ endpoint
     # returns the correct number of permits for Beverly and Lincoln 
     # Park in 2021
+
+    assert response.data == [{'name': 'Beverly', 'num_permits': 2}, {'name': 'Lincoln Park', 'num_permits': 3}]

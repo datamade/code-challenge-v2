@@ -37,22 +37,33 @@ function YearSelect({ setFilterVal }) {
 }
 
 export default function RestaurantPermitMap() {
-  const communityAreaColors = ["#eff3ff", "#bdd7e7", "#6baed6", "#2171b5"]
+    let maxNumPermits = 0;
+    let totalNumPermits = 0;
+    let dataFeature = null;
+  const communityAreaColors = ["#eff3ff", "#bdd7e7", "#6baed6", "#2171b5"];
 
-  const [currentYearData, setCurrentYearData] = useState([])
-  const [year, setYear] = useState(2026)
+  const [currentYearData, setCurrentYearData] = useState([]);
+  const [year, setYear] = useState(2026);
 
-  const yearlyDataEndpoint = `/map-data/?year=${year}`
+  const yearlyDataEndpoint = `/map-data/?year=${year}`;
 
   useEffect(() => {
-    fetch()
-      .then((res) => res.json())
-      .then((data) => {
-        /**
-         * TODO: Fetch the data needed to supply to map with data
-         */
-      })
-  }, [yearlyDataEndpoint])
+      let ignore = false;
+      fetch(yearlyDataEndpoint)
+        .then((res) => res.json())
+        .then((data) => {
+          if (!ignore){
+              //do more parsing here, I guess
+              setCurrentYearData(data);
+              for area in data:
+                maxNumPermits = max(maxNumPermits, area.num_permits);
+                totalNumPermits += area.num_permits;
+          }
+      });
+    return () => {
+        ignore = true;
+    };
+  }, [yearlyDataEndpoint]);
 
 
   function getColor(percentageOfPermits) {
@@ -70,7 +81,9 @@ export default function RestaurantPermitMap() {
      * 2) On hover, display a popup with the community area's raw 
      * permit count for the year
      */
-    layer.setStyle()
+    dataFeature = currentYearData[feature.properties.community];
+
+    layer.setStyle(color=getColor(dataFeature.num_permits/totalNumPermits));
     layer.on("", () => {
       layer.bindPopup("")
       layer.openPopup()
@@ -81,11 +94,11 @@ export default function RestaurantPermitMap() {
     <>
       <YearSelect filterVal={year} setFilterVal={setYear} />
       <p className="fs-4">
-        Restaurant permits issued this year: {/* TODO: display this value */}
+        Restaurant permits issued this year: {totalNumPermits}
       </p>
       <p className="fs-4">
         Maximum number of restaurant permits in a single area:
-        {/* TODO: display this value */}
+        {maxNumPermits}
       </p>
       <MapContainer
         id="restaurant-map"

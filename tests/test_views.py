@@ -40,4 +40,4 @@ def test_map_data_view():
     # returns the correct number of permits for Beverly and Lincoln 
     # Park in 2021
 
-    assert response.data == [{'name': 'Beverly', 'num_permits': 2}, {'name': 'Lincoln Park', 'num_permits': 3}]
+    assert response.data == [{'name': 'Beverly', 'area_id': 1, 'num_permits': 2}, {'name': 'Lincoln Park', 'area_id': 2, 'num_permits': 3}]

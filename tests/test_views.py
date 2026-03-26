@@ -39,3 +39,17 @@ def test_map_data_view():
     # TODO: Complete the test by asserting that the /map-data/ endpoint
     # returns the correct number of permits for Beverly and Lincoln 
     # Park in 2021
+
+    assert response is not None
+    assert response.status_code == 200
+
+    # expecting a simple JSON response, so we can keep it simple here
+    for item in response.data:
+        assert item.get("name") is not None
+        if item.get("name") == "Beverly":
+            assert item.get("num_permits") == 2
+            print(f'{item.get('name')} passed with {item.get('num_permits')} permits')
+        if item.get("name") == 'Lincoln Park':
+            assert item.get("num_permits") == 3
+            print(f'{item.get('name')} passed with {item.get('num_permits')} permits')
+

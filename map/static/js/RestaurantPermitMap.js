@@ -44,15 +44,33 @@ export default function RestaurantPermitMap() {
 
   const yearlyDataEndpoint = `/map-data/?year=${year}`
 
+  const [totalPermits, setTotalPermits] = useState(0)
+  const [maxNumPermits, setMaxNumPermits] = useState(0)
+
   useEffect(() => {
-    fetch()
+    fetch(yearlyDataEndpoint)
       .then((res) => res.json())
       .then((data) => {
         /**
          * TODO: Fetch the data needed to supply to map with data
          */
+        setCurrentYearData(data)
+        setTotalPermits(data.reduce((sum, name) => sum + name.num_permits, 0))
+        setMaxNumPermits(Math.max(...data.map(name => name.num_permits)))
       })
   }, [yearlyDataEndpoint])
+
+  // useEffect(() => {
+  //     if (currentYearData.length > 0) {
+  //         setTotalPermits(currentYearData.reduce((sum, name) => sum + name.num_permits, 0))
+  //         setMaxNumPermits(Math.max(...currentYearData.map(name => name.num_permits)))
+  //     } else {
+  //         setTotalPermits(0)
+  //         setMaxNumPermits(0)
+  //     }
+  // }, [currentYearData])
+
+
 
 
   function getColor(percentageOfPermits) {
@@ -60,6 +78,14 @@ export default function RestaurantPermitMap() {
      * TODO: Use this function in setAreaInteraction to set a community 
      * area's color using the communityAreaColors constant above
      */
+
+      // percentage of permits = totalPermits / maxNumPermits
+
+      if (percentageOfPermits <= 0.25) return communityAreaColors[0]
+      if (percentageOfPermits <= 0.50) return communityAreaColors[1]
+      if (percentageOfPermits <= 0.75) return communityAreaColors[2]
+      return communityAreaColors[3]
+
   }
 
   function setAreaInteraction(feature, layer) {
@@ -70,22 +96,40 @@ export default function RestaurantPermitMap() {
      * 2) On hover, display a popup with the community area's raw 
      * permit count for the year
      */
-    layer.setStyle()
-    layer.on("", () => {
-      layer.bindPopup("")
+    const areaData = currentYearData.find(area => area.name === feature.properties.community)
+    const numPermits = areaData?.num_permits || 0
+
+    const percentage = maxNumPermits > 0 ? numPermits / maxNumPermits : 0
+
+    layer.setStyle({
+        fillColor: getColor(percentage),
+        fillOpacity: 0.75,
+    })
+
+    layer.on("mouseover", () => {
+      layer.bindPopup(`${feature.properties.community}: ${numPermits} permits`)
       layer.openPopup()
     })
+
+      layer.on('mouseout', () => {
+          layer.closePopup()
+      })
   }
 
   return (
     <>
       <YearSelect filterVal={year} setFilterVal={setYear} />
       <p className="fs-4">
-        Restaurant permits issued this year: {/* TODO: display this value */}
+        Restaurant permits issued this year: {
+          /* TODO: display this value */
+          totalPermits
+      }
       </p>
       <p className="fs-4">
-        Maximum number of restaurant permits in a single area:
-        {/* TODO: display this value */}
+        Maximum number of restaurant permits in a single area: {
+          /* TODO: display this value */
+          maxNumPermits
+      }
       </p>
       <MapContainer
         id="restaurant-map"

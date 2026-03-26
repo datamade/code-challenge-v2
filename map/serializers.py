@@ -1,3 +1,4 @@
+from django.utils.text import normalize_newlines
 from rest_framework import serializers
 
 from map.models import CommunityArea, RestaurantPermit
@@ -12,8 +13,7 @@ class CommunityAreaSerializer(serializers.ModelSerializer):
 
     def get_num_permits(self, obj):
         """
-        TODO: supplement each community area object with the number
-        of permits issued in the given year.
+        TODO: supplement each community area object with the number of permits issued in the given year.
 
         e.g. The endpoint /map-data/?year=2017 should return something like:
         [
@@ -31,4 +31,15 @@ class CommunityAreaSerializer(serializers.ModelSerializer):
         ]
         """
 
-        pass
+        # views.py passes the year in the context
+        year = self.context.get('year')
+
+        if year:
+            count = RestaurantPermit.objects.filter(
+                community_area_id=obj.area_id,
+                issue_date__year=year
+            ).count()
+        else:
+            count = 0
+
+        return count

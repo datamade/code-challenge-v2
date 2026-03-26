@@ -36,6 +36,8 @@ def test_map_data_view():
     client = APIClient()
     response = client.get(reverse("map_data", query={"year": 2021}))
 
-    # TODO: Complete the test by asserting that the /map-data/ endpoint
-    # returns the correct number of permits for Beverly and Lincoln 
-    # Park in 2021
+    for area in response.data:
+        if area["name"] == "Beverly":
+            assert area["num_permits"] == 2
+        elif area["name"] == "Lincoln Park":
+            assert area["num_permits"] == 3

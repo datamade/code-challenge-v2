@@ -56,7 +56,7 @@ export default function RestaurantPermitMap() {
 
 
   function getColor(percentageOfPermits) {
-    // dynamically convert percentage to indices from 0 through communityAreaColors.length-1
+    // dynamically convert percentage to indices from 0 through communityAreaColors.length-1 to access communityAreaColors
     // enforce max index of communityAreaColors.length-1 with Math.min()
 
     return communityAreaColors[Math.floor(Math.min(percentageOfPermits * communityAreaColors.length, communityAreaColors.length-1))];

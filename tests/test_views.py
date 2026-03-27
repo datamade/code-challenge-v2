@@ -32,12 +32,15 @@ def test_map_data_view():
         community_area_id=area2.area_id, issue_date=date(2021, 6, 22)
     )
 
+    RestaurantPermit.objects.create(
+        community_area_id=area2.area_id, issue_date=date(2022, 6, 23)
+    )
+
     # Query the map data endpoint
     client = APIClient()
     response = client.get(reverse("map_data", query={"year": 2021}))
-
-    # TODO: Complete the test by asserting that the /map-data/ endpoint
-    # returns the correct number of permits for Beverly and Lincoln 
-    # Park in 2021
+    response2 = client.get(reverse("map_data", query={"year": 2022}))
 
     assert response.data == [{'name': 'Beverly', 'area_id': 1, 'num_permits': 2}, {'name': 'Lincoln Park', 'area_id': 2, 'num_permits': 3}]
+    assert response2.data == [{'name': 'Beverly', 'area_id': 1, 'num_permits': 0},
+                             {'name': 'Lincoln Park', 'area_id': 2, 'num_permits': 1}]

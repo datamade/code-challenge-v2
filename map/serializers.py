@@ -4,8 +4,6 @@ from map.models import CommunityArea, RestaurantPermit
 
 
 class CommunityAreaSerializer(serializers.ModelSerializer):
-    #TODO: rewrite to have the form NAME: {area_id, num_permits} b/c easier to use with the .js
-
     class Meta:
         model = CommunityArea
         fields = ["name", "area_id", "num_permits"]
@@ -16,9 +14,11 @@ class CommunityAreaSerializer(serializers.ModelSerializer):
         num_perms = 0
         all_restaurants = RestaurantPermit.objects.all()
         for restaurant in all_restaurants:
+            print(restaurant.issue_date.year)
+            print(self.context)
             #why is community_area_id a str but obj.area_id an int?
             #I see - CharField vs IntegerField
             #this is better b/c not all strings have int reps but all ints have string reps
-            if restaurant.community_area_id == str(obj.area_id):
+            if (restaurant.community_area_id == str(obj.area_id)) and (int(self.context["year"]) == int(restaurant.issue_date.year)):
                 num_perms += 1
         return num_perms

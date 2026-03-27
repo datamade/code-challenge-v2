@@ -37,11 +37,10 @@ function YearSelect({ setFilterVal }) {
 }
 
 export default function RestaurantPermitMap() {
-    let maxNumPermits = 0;
-    let totalNumPermits = 0;
-    let dataFeature = null;
-  const communityAreaColors = ["#eff3ff", "#bdd7e7", "#6baed6", "#2171b5"];
-
+  const communityAreaColors = ["#000004","#51127c","#b73779", "#fc8961"];//["#eff3ff", "#bdd7e7", "#6baed6", "#2171b5"];
+  const [maxNumPermits, setMaxNumPermits] = useState(0);
+  const [totalNumPermits, setTotalNumPermits] = useState(0);
+  const [maxNumPermitsAreaName, setMaxNumPermitsAreaName] = useState("");
   const [currentYearData, setCurrentYearData] = useState([]);
   const [year, setYear] = useState(2026);
 
@@ -53,11 +52,23 @@ export default function RestaurantPermitMap() {
         .then((res) => res.json())
         .then((data) => {
           if (!ignore){
-              //do more parsing here, I guess
               setCurrentYearData(data);
-              for area in data:
-                maxNumPermits = max(maxNumPermits, area.num_permits);
-                totalNumPermits += area.num_permits;
+              let tempMaxNumPermits = 0;
+              let tempTotalNumPermits = 0;
+              let tempMaxNumPermitsAreaName = "";
+              for (const commArea of data) {
+                  if (commArea.num_permits > tempMaxNumPermits){
+                      tempMaxNumPermitsAreaName = commArea.name;
+                  }
+                  else if (commArea.num_permits === tempMaxNumPermits){
+                      tempMaxNumPermitsAreaName += ", " + commArea.name;
+                  }
+                  tempMaxNumPermits = Math.max(tempMaxNumPermits, commArea.num_permits);
+                  tempTotalNumPermits += commArea.num_permits;
+              }
+              setMaxNumPermits(tempMaxNumPermits);
+              setTotalNumPermits(tempTotalNumPermits);
+              setMaxNumPermitsAreaName(tempMaxNumPermitsAreaName);
           }
       });
     return () => {
@@ -65,28 +76,32 @@ export default function RestaurantPermitMap() {
     };
   }, [yearlyDataEndpoint]);
 
-
   function getColor(percentageOfPermits) {
-    /**
-     * TODO: Use this function in setAreaInteraction to set a community 
-     * area's color using the communityAreaColors constant above
-     */
+    //0 is fine for percentage, 1 is not
+      return communityAreaColors[Math.min(Math.floor(percentageOfPermits*4), 3)]
   }
 
   function setAreaInteraction(feature, layer) {
-    /**
-     * TODO: Use the methods below to:
-     * 1) Shade each community area according to what percentage of 
-     * permits were issued there in the selected year
-     * 2) On hover, display a popup with the community area's raw 
-     * permit count for the year
-     */
-    dataFeature = currentYearData[feature.properties.community];
+    //change - currentYearData SHOULD be a list in best practice. Find the right community in a loop here I suppose
+    let dataFeature = null;
+      let commLocated = false;
+    let featureColor = "";
+    for (const commArea of currentYearData) {
+        if (feature.properties.community === commArea.name) {
+            dataFeature = commArea;
+            commLocated = true;
+            break;
+        }
+    }
 
-    layer.setStyle(color=getColor(dataFeature.num_permits/totalNumPermits));
-    layer.on("", () => {
-      layer.bindPopup("")
-      layer.openPopup()
+    if (!commLocated){
+        console.warn("Community area " + feature.properties.community + " not found!");
+    }
+    featureColor = getColor(dataFeature.num_permits/maxNumPermits);
+    layer.setStyle({color: featureColor});
+    layer.on("mouseover", () => {
+      layer.bindPopup(feature.properties.community+": "+dataFeature.num_permits + " permits issued in "+year);
+      layer.openPopup();
     })
   }
 
@@ -97,8 +112,7 @@ export default function RestaurantPermitMap() {
         Restaurant permits issued this year: {totalNumPermits}
       </p>
       <p className="fs-4">
-        Maximum number of restaurant permits in a single area:
-        {maxNumPermits}
+        Maximum number of restaurant permits in a single area: {maxNumPermits} ({maxNumPermitsAreaName})
       </p>
       <MapContainer
         id="restaurant-map"

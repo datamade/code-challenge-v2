@@ -31,4 +31,15 @@ class CommunityAreaSerializer(serializers.ModelSerializer):
         ]
         """
 
-        pass
+        year = self.context.get('year')
+
+        permits = RestaurantPermit.objects.filter(community_area_id=obj.area_id)
+
+        if year:
+            try:
+                permits = permits.filter(issue_date__year=int(year))
+            except (ValueError, TypeError):
+                pass
+
+        return permits.count()
+

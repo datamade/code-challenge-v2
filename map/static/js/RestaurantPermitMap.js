@@ -6,6 +6,10 @@ import "leaflet/dist/leaflet.css"
 
 import RAW_COMMUNITY_AREAS from "../../../data/raw/community-areas.geojson"
 
+function titleCase(s){
+    return s.toLowerCase().split(" ").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+}
+
 function YearSelect({ setFilterVal }) {
   // Filter by the permit issue year for each restaurant
   const startYear = 2026
@@ -37,7 +41,8 @@ function YearSelect({ setFilterVal }) {
 }
 
 export default function RestaurantPermitMap() {
-  const communityAreaColors = ["#000004","#51127c","#b73779", "#fc8961"];//["#eff3ff", "#bdd7e7", "#6baed6", "#2171b5"];
+  //the first of the provided colors didn't really show up
+  const communityAreaColors = ["#080808","#51127c","#b73779", "#fc8961"];
   const [maxNumPermits, setMaxNumPermits] = useState(0);
   const [totalNumPermits, setTotalNumPermits] = useState(0);
   const [maxNumPermitsAreaName, setMaxNumPermitsAreaName] = useState("");
@@ -58,10 +63,10 @@ export default function RestaurantPermitMap() {
               let tempMaxNumPermitsAreaName = "";
               for (const commArea of data) {
                   if (commArea.num_permits > tempMaxNumPermits){
-                      tempMaxNumPermitsAreaName = commArea.name;
+                      tempMaxNumPermitsAreaName = titleCase(commArea.name);
                   }
                   else if (commArea.num_permits === tempMaxNumPermits){
-                      tempMaxNumPermitsAreaName += ", " + commArea.name;
+                      tempMaxNumPermitsAreaName += ", " + titleCase(commArea.name);
                   }
                   tempMaxNumPermits = Math.max(tempMaxNumPermits, commArea.num_permits);
                   tempTotalNumPermits += commArea.num_permits;
@@ -77,14 +82,17 @@ export default function RestaurantPermitMap() {
   }, [yearlyDataEndpoint]);
 
   function getColor(percentageOfPermits) {
-    //0 is fine for percentage, 1 is not
-      return communityAreaColors[Math.min(Math.floor(percentageOfPermits*4), 3)]
+      //a bit too much of the lowest level with even spacing...
+      return percentageOfPermits > 0.7 ? communityAreaColors[3] :
+             percentageOfPermits > 0.4 ? communityAreaColors[2] :
+             percentageOfPermits > 0.2 ? communityAreaColors[1] :
+             communityAreaColors[0];
   }
 
   function setAreaInteraction(feature, layer) {
     //change - currentYearData SHOULD be a list in best practice. Find the right community in a loop here I suppose
-    let dataFeature = null;
-      let commLocated = false;
+    let dataFeature = {};
+    let commLocated = false;
     let featureColor = "";
     for (const commArea of currentYearData) {
         if (feature.properties.community === commArea.name) {
@@ -96,11 +104,12 @@ export default function RestaurantPermitMap() {
 
     if (!commLocated){
         console.warn("Community area " + feature.properties.community + " not found!");
+        dataFeature.num_permits = 0;
     }
     featureColor = getColor(dataFeature.num_permits/maxNumPermits);
     layer.setStyle({color: featureColor});
     layer.on("mouseover", () => {
-      layer.bindPopup(feature.properties.community+": "+dataFeature.num_permits + " permits issued in "+year);
+      layer.bindPopup(titleCase(String(feature.properties.community))+": "+dataFeature.num_permits + " permits issued");
       layer.openPopup();
     })
   }

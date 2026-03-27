@@ -39,6 +39,7 @@ def test_map_data_view():
     # Query the map data endpoint
     client = APIClient()
     response = client.get(reverse("map_data", query={"year": 2021}))
+    #make sure the year selection is working!!
     response2 = client.get(reverse("map_data", query={"year": 2022}))
 
     assert response.data == [{'name': 'Beverly', 'area_id': 1, 'num_permits': 2}, {'name': 'Lincoln Park', 'area_id': 2, 'num_permits': 3}]

@@ -1,3 +1,5 @@
+from urllib import response
+
 import pytest
 from datetime import date
 
@@ -21,6 +23,11 @@ def test_map_data_view():
         community_area_id=area1.area_id, issue_date=date(2021, 2, 20)
     )
 
+    #non-2021 permit for Beverly
+    RestaurantPermit.objects.create(
+        community_area_id=area1.area_id, issue_date=date(2020, 2, 20)
+    )
+
     # Test permits for Lincoln Park
     RestaurantPermit.objects.create(
         community_area_id=area2.area_id, issue_date=date(2021, 3, 10)
@@ -39,3 +46,13 @@ def test_map_data_view():
     # TODO: Complete the test by asserting that the /map-data/ endpoint
     # returns the correct number of permits for Beverly and Lincoln 
     # Park in 2021
+
+    assert response.status_code == 200
+    data = response.json()
+
+    expected_response = [
+        {"name": "Beverly", "num_permits": 2},
+        {"name": "Lincoln Park", "num_permits": 3},
+    ]
+
+    assert response.json() == expected_response

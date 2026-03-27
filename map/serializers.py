@@ -31,4 +31,6 @@ class CommunityAreaSerializer(serializers.ModelSerializer):
         ]
         """
 
-        pass
+        year = self.context.get("year")
+        num_permits = RestaurantPermit.objects.filter(community_area_id=str(obj.area_id), issue_date__year=year).count()
+        return num_permits
